@@ -1,0 +1,13 @@
+[project]
+name = "sha256-manifest-tool"
+version = "0.1.0"
+description = "Build and verify SHA-256 manifests for directory trees"
+authors = [{ name = "Lucas Ramos" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+manifest-tool = "manifest_tool.cli:main"
+
+[tool.setuptools]
+packages = ["manifest_tool"]
