@@ -2,10 +2,14 @@
 
 A stdlib-only tool that records SHA-256 digests for every file below a
 directory and later checks the tree against that record. Manifests are plain
-text, one `<digest>  <path>` line per file, so a review can diff them.
+text (`<digest>  <path>`), so they can be reviewed, diffed, and compared with
+`sha256sum -c` during a transfer review.
 
 ```
 python -m manifest_tool build src/ --out manifest.txt
+python -m manifest_tool verify src/ --manifest manifest.txt
 ```
 
-Exit status is 0 when the build succeeds and 2 on usage errors.
+Exit status is 0 when every recorded file matches, 1 when files changed,
+disappeared, or appeared, and 2 on usage or manifest parse errors. Tests run
+with `python -m unittest discover -s tests`.
